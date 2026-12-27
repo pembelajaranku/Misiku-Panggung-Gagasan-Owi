@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #2b2240;
+  background-color: #fffbf2;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(150px) rotate(320deg);
+  }
+}
+
+.animate-float-slow {
+  animation: 3.4s ease-in-out infinite floatSlow;
+}
+
+.confetti-piece {
+  animation: 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite confettiDrop;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .confetti-piece {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
